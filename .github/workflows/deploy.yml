@@ -31,8 +31,8 @@ jobs:
 
       - name: Build static site with tracking & monetization variables
         env:
-          SITE_ORIGIN: ${{ vars.SITE_ORIGIN }}
-          SITE_BASE_PATH: ${{ vars.SITE_BASE_PATH }}
+          SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://conradhuang.github.io' }}
+          SITE_BASE_PATH: ${{ vars.SITE_BASE_PATH || '/cabinfit' }}
           GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID }}
           CLARITY_PROJECT_ID: ${{ vars.CLARITY_PROJECT_ID }}
           GOATCOUNTER_SITE: ${{ vars.GOATCOUNTER_SITE }}

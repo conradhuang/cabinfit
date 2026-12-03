@@ -104,6 +104,8 @@ for (const file of htmlFiles) {
   assert.ok(html.includes('rel="canonical"'), `Missing canonical link in ${rel}`);
   assert.ok(html.includes("monetization.js"), `Missing monetization.js in ${rel}`);
   assert.ok(html.includes('id="consent-banner"'), `Missing consent banner in ${rel}`);
+  const expectedCss = process.env.SITE_BASE_PATH === "/" ? 'href="/assets/main.css"' : `href="${(process.env.SITE_BASE_PATH && process.env.SITE_BASE_PATH.trim()) || "/cabinfit"}/assets/main.css"`;
+  assert.ok(html.includes(expectedCss), `Missing expected stylesheet ${expectedCss} in ${rel}`);
 
   // Validate JSON-LD blocks
   const ldRegex = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;

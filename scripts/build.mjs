@@ -9,9 +9,12 @@ const DIST = path.join(ROOT, "dist");
 function loadConfig() {
   const base = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8"));
   const env = process.env;
-  const rawBasePath = env.SITE_BASE_PATH !== undefined ? env.SITE_BASE_PATH : base.basePath;
-  const cleanBasePath = rawBasePath ? "/" + rawBasePath.replace(/^\/+|\/+$/g, "") : "";
-  const origin = (env.SITE_ORIGIN || base.origin).replace(/\/+$/, "");
+  const rawBasePath =
+    env.SITE_BASE_PATH && env.SITE_BASE_PATH.trim() !== ""
+      ? env.SITE_BASE_PATH.trim()
+      : base.basePath;
+  const cleanBasePath = rawBasePath && rawBasePath !== "/" ? "/" + rawBasePath.replace(/^\/+|\/+$/g, "") : "";
+  const origin = (env.SITE_ORIGIN && env.SITE_ORIGIN.trim() ? env.SITE_ORIGIN.trim() : base.origin).replace(/\/+$/, "");
 
   return {
     ...base,
