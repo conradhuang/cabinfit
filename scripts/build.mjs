@@ -162,6 +162,9 @@ function renderLayout({
   const gscMeta = config.tracking.gscVerification
     ? `<meta name="google-site-verification" content="${esc(config.tracking.gscVerification)}" />`
     : "";
+  const adsenseMeta = config.monetization.adsensePublisherId
+    ? `<meta name="google-adsense-account" content="${esc(config.monetization.adsensePublisherId)}" />`
+    : "";
   const robotsMeta = noindex ? '<meta name="robots" content="noindex, nofollow" />' : '<meta name="robots" content="index, follow, max-image-preview:large" />';
   const orgSchema = {
     "@context": "https://schema.org",
@@ -190,6 +193,7 @@ function renderLayout({
   <meta name="description" content="${esc(description)}" />
   ${robotsMeta}
   ${gscMeta}
+  ${adsenseMeta}
   <meta name="theme-color" content="#12335B" />
   <link rel="canonical" href="${esc(canonical)}" />
   <link rel="icon" type="image/svg+xml" href="${bp}/assets/favicon.svg" />
@@ -258,7 +262,7 @@ function renderLayout({
             <li><a href="${bp}/">Airline Baggage Size Checker</a></li>
             <li><a href="${bp}/tools/schengen-90-180-calculator/">Schengen 90/180 Calculator</a></li>
             <li><a href="${bp}/tools/passport-photo-4x6-maker/">4×6 Passport Photo Maker</a></li>
-            <li><a href="${bp}/tracking-status/">Tracking &amp; Ad Diagnostics</a></li>
+            <li><a href="${bp}/data/airlines.json">2026 Airline Data (JSON)</a></li>
           </ul>
         </div>
         <div class="footer-col">

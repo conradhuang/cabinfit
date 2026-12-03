@@ -312,8 +312,13 @@
     const testBtn = document.getElementById("btn-fire-test-events");
     if (testBtn) {
       testBtn.addEventListener("click", () => {
-        trackEvent("tool_calculated", { tool: "diagnostics_check", sample: true });
-        trackEvent("affiliate_click", { partner: "amazon", placement: "diagnostics_test" });
+        const allowRemote = new URLSearchParams(window.location.search).get("debug") === "1";
+        if (allowRemote) {
+          trackEvent("tool_calculated", { tool: "diagnostics_check", sample: true });
+          trackEvent("affiliate_click", { partner: "amazon", placement: "diagnostics_test" });
+        } else {
+          appendEventLog("local_diagnostics_check", { note: "Local only. Append ?debug=1 to send to GA4." });
+        }
         renderLogs();
       });
     }
