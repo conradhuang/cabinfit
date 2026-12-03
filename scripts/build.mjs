@@ -122,6 +122,31 @@ function partnerStripHtml(placement) {
   </section>`;
 }
 
+function shareEmbedHtml(canonicalPath, toolTitle) {
+  const pageUrl = fullUrl(canonicalPath);
+  const embedUrl = `${pageUrl}?embed=1`;
+  const iframeSnippet = `<iframe src="${embedUrl}" width="100%" height="760" style="border:1px solid #dfdcdc;border-radius:12px;" loading="lazy" title="${toolTitle}"></iframe><p style="font-size:12px;">Powered by <a href="${pageUrl}" target="_blank" rel="noopener">CabinFit</a></p>`;
+  const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(toolTitle)}&url=${encodeURIComponent(pageUrl)}`;
+  const redditUrl = `https://www.reddit.com/submit?url=${encodeURIComponent(pageUrl)}&title=${encodeURIComponent(toolTitle)}`;
+  const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`;
+  return `
+  <section class="share-embed-card" aria-label="Share or embed this free tool">
+    <h2 class="section-title" style="margin:0 0 6px;">Share or Embed This Free Calculator</h2>
+    <p class="section-sub" style="margin:0 0 12px;">Travel bloggers &amp; trip planners: share this tool or embed an ad-free compact widget on your site with one line of HTML.</p>
+    <div class="share-row">
+      <button type="button" id="btn-copy-page-url" class="btn btn-secondary btn-sm">Copy Link</button>
+      <a class="btn btn-secondary btn-sm" href="${esc(xUrl)}" target="_blank" rel="noopener noreferrer">Share on X</a>
+      <a class="btn btn-secondary btn-sm" href="${esc(redditUrl)}" target="_blank" rel="noopener noreferrer">Share on Reddit</a>
+      <a class="btn btn-secondary btn-sm" href="${esc(fbUrl)}" target="_blank" rel="noopener noreferrer">Share on Facebook</a>
+    </div>
+    <label for="embed-code-input" class="sr-only">Embed iframe HTML code</label>
+    <div class="embed-code-box">
+      <input id="embed-code-input" type="text" readonly value="${esc(iframeSnippet)}" aria-label="Embed iframe HTML code" />
+      <button type="button" id="btn-copy-embed" class="btn btn-primary btn-sm">Copy Embed Code</button>
+    </div>
+  </section>`;
+}
+
 function renderLayout({
   title,
   description,
@@ -133,11 +158,26 @@ function renderLayout({
   inlineDataScript = ""
 }) {
   const canonical = fullUrl(canonicalPath);
+  const ogImg = fullUrl("/assets/og-image.png");
   const gscMeta = config.tracking.gscVerification
     ? `<meta name="google-site-verification" content="${esc(config.tracking.gscVerification)}" />`
     : "";
-  const robotsMeta = noindex ? '<meta name="robots" content="noindex, nofollow" />' : '<meta name="robots" content="index, follow" />';
-  const ldTags = jsonLd
+  const robotsMeta = noindex ? '<meta name="robots" content="noindex, nofollow" />' : '<meta name="robots" content="index, follow, max-image-preview:large" />';
+  const orgSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: config.siteName,
+    url: fullUrl("/"),
+    description: config.tagline,
+    publisher: {
+      "@type": "Organization",
+      name: config.siteName,
+      url: fullUrl("/"),
+      logo: fullUrl("/assets/favicon.svg")
+    }
+  };
+  const allSchemas = noindex ? jsonLd : [orgSchema, ...jsonLd];
+  const ldTags = allSchemas
     .map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`)
     .join("\n  ");
 
@@ -150,15 +190,22 @@ function renderLayout({
   <meta name="description" content="${esc(description)}" />
   ${robotsMeta}
   ${gscMeta}
+  <meta name="theme-color" content="#12335B" />
   <link rel="canonical" href="${esc(canonical)}" />
+  <link rel="icon" type="image/svg+xml" href="${bp}/assets/favicon.svg" />
+  <link rel="manifest" href="${bp}/manifest.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="${esc(config.siteName)}" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${esc(canonical)}" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="${esc(ogImg)}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(title)}" />
   <meta name="twitter:description" content="${esc(description)}" />
+  <meta name="twitter:image" content="${esc(ogImg)}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -172,7 +219,8 @@ function renderLayout({
         <span class="brand-mark" aria-hidden="true">CF</span>
         <span>${esc(config.siteName)}</span>
       </a>
-      <nav class="nav-links" aria-label="Primary navigation">
+      <button type="button" id="mobile-nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
         <a href="${bp}/" ${activeNav === "baggage" ? 'aria-current="page"' : ""}>Carry-On Checker</a>
         <a href="${bp}/tools/schengen-90-180-calculator/" ${activeNav === "schengen" ? 'aria-current="page"' : ""}>Schengen 90/180</a>
         <a href="${bp}/tools/passport-photo-4x6-maker/" ${activeNav === "passport" ? 'aria-current="page"' : ""}>4×6 Passport Photo</a>
@@ -183,6 +231,7 @@ function renderLayout({
 
   <main class="container">
     ${bodyHtml}
+    <p class="embed-attribution">Interactive tool powered by <a href="${esc(canonical)}" target="_blank" rel="noopener">CabinFit</a></p>
   </main>
 
   <footer class="site-footer">
@@ -341,6 +390,8 @@ fs.copyFileSync(path.join(ROOT, "src/styles/main.css"), path.join(DIST, "assets/
 fs.copyFileSync(path.join(ROOT, "src/scripts/core.js"), path.join(DIST, "assets/core.js"));
 fs.copyFileSync(path.join(ROOT, "src/scripts/monetization.js"), path.join(DIST, "assets/monetization.js"));
 fs.copyFileSync(path.join(ROOT, "src/scripts/app.js"), path.join(DIST, "assets/app.js"));
+fs.copyFileSync(path.join(ROOT, "src/assets/favicon.svg"), path.join(DIST, "assets/favicon.svg"));
+fs.copyFileSync(path.join(ROOT, "src/assets/og-image.png"), path.join(DIST, "assets/og-image.png"));
 
 const sitemapUrls = [];
 function registerPage(relUrlPath, html, priority = "0.7", includeInSitemap = true) {
@@ -385,6 +436,11 @@ const homeBody = `
     </div>
   </section>
 
+  <aside class="quick-facts" aria-label="2026 Quick Reference Summary">
+    <p class="quick-facts-title">2026 Quick Facts · Verified ${esc(config.lastVerifiedDate)}</p>
+    <p>A carry-on bag measuring <strong>55 × 35 × 20 cm (21.5 × 13.8 × 7.9 in)</strong> and weighing <strong>7 kg (15.4 lbs) or less</strong> passes over 90% of global overhead limits. For free under-seat personal items on budget carriers (Ryanair, Wizz Air, easyJet, Spirit), keep dimensions within <strong>40 × 25 × 20 cm (15.7 × 9.8 × 7.9 in)</strong>.</p>
+  </aside>
+
   ${adSlotHtml("topBanner")}
   ${checkerWidgetHtml("ryanair")}
 
@@ -425,6 +481,7 @@ const homeBody = `
 
   ${adSlotHtml("midContent")}
   ${partnerStripHtml("home_checker")}
+  ${shareEmbedHtml("/", "CabinFit 52-Airline Carry-On Size Checker (2026)")}
 
   <section class="editorial">
     <article class="prose">
@@ -485,7 +542,40 @@ registerPage(
         url: fullUrl("/"),
         applicationCategory: "TravelApplication",
         operatingSystem: "Any",
+        isAccessibleForFree: true,
+        dateModified: config.lastVerifiedDate,
+        featureList: [
+          `Compare carry-on and personal item dimensions across ${airlines.length} global airlines`,
+          "Instant inches/cm and lbs/kg conversion",
+          "Proportional SVG gate sizer box visualizer",
+          "Schengen 90/180-day rolling window visa calculator",
+          "300 DPI browser-side 4x6 passport photo print sheet maker"
+        ],
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        name: "2026 Global Airline Carry-On & Personal Item Baggage Size Dataset",
+        description: `Verified 2026 overhead carry-on dimensions (cm/in), under-seat personal item limits, weight caps (kg/lb), and basic fare policies for ${airlines.length} major global airlines.`,
+        url: fullUrl("/"),
+        distribution: {
+          "@type": "DataDownload",
+          encodingFormat: "application/json",
+          contentUrl: fullUrl("/data/airlines.json")
+        },
+        dateModified: config.lastVerifiedDate,
+        creator: { "@type": "Organization", name: config.siteName, url: fullUrl("/") }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        name: "How to Check If Your Carry-On Bag Fits an Airline Gate Sizer",
+        step: [
+          { "@type": "HowToStep", name: "Pack your bag first", text: "Pack clothing and electronics so soft pockets reach realistic exterior depth." },
+          { "@type": "HowToStep", name: "Measure exterior wheel-to-handle dimensions", text: "Measure height from floor to top of retracted handle including spinner wheels, plus full width and depth." },
+          { "@type": "HowToStep", name: "Enter dimensions into CabinFit", text: "Select inches or cm, toggle Overhead Carry-On or Under-Seat Personal Item, and inspect the live pass/fail status across all 52 airlines." }
+        ]
       },
       {
         "@context": "https://schema.org",
@@ -1095,9 +1185,121 @@ const robotsTxt = `User-agent: *
 Allow: /
 Disallow: ${bp}/tracking-status/
 
+# Explicitly welcome major search & AI citation crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 Sitemap: ${fullUrl("/sitemap.xml")}
+# LLM / AI Citation Directory: ${fullUrl("/llms.txt")}
 `;
 writeOut("robots.txt", robotsTxt);
+
+// Public machine-readable dataset (earns citations & backlinks)
+writeOut(
+  "data/airlines.json",
+  JSON.stringify(
+    {
+      source: config.siteName,
+      url: fullUrl("/"),
+      lastVerified: config.lastVerifiedDate,
+      count: airlines.length,
+      airlines
+    },
+    null,
+    2
+  )
+);
+
+// PWA Web Manifest
+writeOut(
+  "manifest.webmanifest",
+  JSON.stringify(
+    {
+      name: `${config.siteName} — Airline Baggage & Travel Tools`,
+      short_name: config.siteName,
+      start_url: `${bp}/`,
+      display: "standalone",
+      background_color: "#F8F7F4",
+      theme_color: "#12335B",
+      icons: [{ src: `${bp}/assets/favicon.svg`, sizes: "any", type: "image/svg+xml" }]
+    },
+    null,
+    2
+  )
+);
+
+// GEO / AI Search Discovery Files: llms.txt & llms-full.txt
+const llmsTxt = `# ${config.siteName}
+
+> Independent, browser-first international travel compliance tools verified against official airline and government baggage & visa policies (Last verified: ${config.lastVerifiedDate}).
+
+## Core Interactive Tools
+- [Airline Carry-On & Personal Item Size Checker (${airlines.length} Airlines)](${fullUrl("/")}): Compare exterior bag dimensions (cm/in) and weight (kg/lb) across ${airlines.length} global airlines with proportional SVG gate-sizer overlay.
+- [Schengen 90/180-Day Visa Stay Calculator](${fullUrl("/tools/schengen-90-180-calculator/")}): Exact EU rolling 180-day window calculator covering all 29 Schengen member states, max consecutive stay, and earliest safe return date.
+- [4x6 Passport & Visa Photo Print Sheet Maker](${fullUrl("/tools/passport-photo-4x6-maker/")}): 100% browser-side 300 DPI 4x6 printable sheet maker for US, UK, Schengen, Canada, Japan, Australia, India, China, Taiwan, South Korea & Singapore (zero server upload).
+
+## Machine-Readable Data & Full Reference
+- [Full Airline Baggage Table & Travel Rules (llms-full.txt)](${fullUrl("/llms-full.txt")})
+- [Verified 2026 Global Airline Baggage JSON Dataset](${fullUrl("/data/airlines.json")})
+- [XML Sitemap](${fullUrl("/sitemap.xml")})
+
+## Key 2026 Quick Facts
+- Universal Carry-On Size (fits 90%+ global carriers): 55 x 35 x 20 cm (21.5 x 13.8 x 7.9 in), <= 7 kg packed.
+- Strict Budget Under-Seat Personal Item (Ryanair/Wizz/easyJet/Spirit): 40 x 25 x 20 cm (15.7 x 9.8 x 7.9 in).
+- Schengen Rule: Maximum 90 days in any rolling 180-day period across 29 Schengen states; both entry and exit days count as full days.
+
+## Embeddable Widget
+Any tool page supports \`?embed=1\` for clean iframe embedding with attribution back to ${fullUrl("/")}.
+`;
+writeOut("llms.txt", llmsTxt);
+
+const airlineMdRows = airlines
+  .map(
+    (a) =>
+      `| ${a.name} (${a.iata}) | ${a.region} | ${cmStr(a.carryOnCm)} (${cmToInStr(a.carryOnCm)}) | ${kgToLbStr(a.carryOnKg)} | ${cmStr(a.personalCm)} | ${a.carryOnIncludedBasic ? "Yes" : "Paid add-on"} | ${fullUrl(`/airlines/${a.slug}/`)} |`
+  )
+  .join("\n");
+
+const llmsFullTxt = `# ${config.siteName} — Complete 2026 Verified Reference (llms-full.txt)
+
+Last Verified: ${config.lastVerifiedDate}
+Canonical URL: ${fullUrl("/")}
+JSON Dataset: ${fullUrl("/data/airlines.json")}
+
+## 1. Global Airline Carry-On & Personal Item Limits (${airlines.length} Airlines)
+
+| Airline (IATA) | Region | Max Carry-On | Weight Cap | Personal Item | Basic Fare Carry-On | Guide URL |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+${airlineMdRows}
+
+## 2. Schengen 90/180-Day Visa Stay Rule (2026)
+- Tool URL: ${fullUrl("/tools/schengen-90-180-calculator/")}
+- Member States (29): Austria, Belgium, Bulgaria, Croatia, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Iceland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden, Switzerland.
+- Counting Method: Inclusive entry and exit days within a trailing 180-day window ending on each day of presence.
+
+## 3. Official Passport & Visa Photo Specs (4x6 Sheet Tiling at 300 DPI)
+- Tool URL: ${fullUrl("/tools/passport-photo-4x6-maker/")}
+${passportSpecs.map((s) => `- **${s.label}**: ${s.widthMm} x ${s.heightMm} mm · Background: ${s.background} · ${s.notes}`).join("\n")}
+`;
+writeOut("llms-full.txt", llmsFullTxt);
 
 const pubClean = config.monetization.adsensePublisherId.replace(/^ca-/, "");
 const adsTxt = pubClean
@@ -1106,4 +1308,4 @@ const adsTxt = pubClean
 writeOut("ads.txt", adsTxt);
 writeOut(".nojekyll", "");
 
-console.log(`[CabinFit] Built ${sitemapUrls.length} indexed pages + diagnostics/404/sitemap/robots/ads.txt into ${DIST}`);
+console.log(`[CabinFit] Built ${sitemapUrls.length} indexed pages + llms.txt/llms-full.txt/data/manifest/robots/ads.txt into ${DIST}`);

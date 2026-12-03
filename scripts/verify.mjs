@@ -106,6 +106,9 @@ for (const file of htmlFiles) {
   assert.ok(html.includes('id="consent-banner"'), `Missing consent banner in ${rel}`);
   const expectedCss = process.env.SITE_BASE_PATH === "/" ? 'href="/assets/main.css"' : `href="${(process.env.SITE_BASE_PATH && process.env.SITE_BASE_PATH.trim()) || "/cabinfit"}/assets/main.css"`;
   assert.ok(html.includes(expectedCss), `Missing expected stylesheet ${expectedCss} in ${rel}`);
+  assert.ok(html.includes('property="og:image"'), `Missing og:image in ${rel}`);
+  assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), `Missing summary_large_image card in ${rel}`);
+  assert.ok(html.includes('id="mobile-nav-toggle"'), `Missing mobile nav toggle in ${rel}`);
 
   // Validate JSON-LD blocks
   const ldRegex = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
@@ -115,13 +118,34 @@ for (const file of htmlFiles) {
   }
 }
 
-for (const reqFile of ["sitemap.xml", "robots.txt", "ads.txt", ".nojekyll", "404.html", "assets/main.css", "assets/core.js", "assets/app.js", "assets/monetization.js"]) {
+for (const reqFile of [
+  "sitemap.xml",
+  "robots.txt",
+  "ads.txt",
+  "llms.txt",
+  "llms-full.txt",
+  "manifest.webmanifest",
+  "data/airlines.json",
+  ".nojekyll",
+  "404.html",
+  "assets/main.css",
+  "assets/core.js",
+  "assets/app.js",
+  "assets/monetization.js",
+  "assets/favicon.svg",
+  "assets/og-image.png"
+]) {
   assert.ok(fs.existsSync(path.join(DIST, reqFile)), `Missing required output file: ${reqFile}`);
 }
+
+const robots = fs.readFileSync(path.join(DIST, "robots.txt"), "utf8");
+assert.ok(robots.includes("OAI-SearchBot") && robots.includes("PerplexityBot") && robots.includes("llms.txt"), "robots.txt missing AI search crawler directives");
+assert.doesNotThrow(() => JSON.parse(fs.readFileSync(path.join(DIST, "data/airlines.json"), "utf8")), "Invalid data/airlines.json");
+assert.doesNotThrow(() => JSON.parse(fs.readFileSync(path.join(DIST, "manifest.webmanifest"), "utf8")), "Invalid manifest.webmanifest");
 
 const sitemap = fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8");
 assert.ok(sitemap.includes("/airlines/ryanair/"), "sitemap missing ryanair page");
 assert.ok(sitemap.includes("/tools/schengen-90-180-calculator/"), "sitemap missing schengen page");
 assert.ok(!sitemap.includes("/tracking-status/"), "noindex tracking-status must not be in sitemap");
 
-console.log(`[CabinFit] Verification PASSED: ${htmlFiles.length} HTML pages audited, all math & SEO invariants verified.`);
+console.log(`[CabinFit] Verification PASSED: ${htmlFiles.length} HTML pages audited, all math, SEO, GEO (llms.txt) & mobile invariants verified.`);

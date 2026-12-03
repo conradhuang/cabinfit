@@ -744,9 +744,49 @@
     renderCanvases();
   }
 
+  function initMobileNav() {
+    const toggle = document.getElementById("mobile-nav-toggle");
+    const nav = document.getElementById("primary-nav");
+    if (!toggle || !nav) return;
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  function initEmbedAndShare() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("embed") === "1") {
+      document.body.classList.add("embed-mode");
+    }
+
+    const copyEmbedBtn = document.getElementById("btn-copy-embed");
+    const embedInput = document.getElementById("embed-code-input");
+    if (copyEmbedBtn && embedInput) {
+      copyEmbedBtn.addEventListener("click", () => {
+        embedInput.select();
+        navigator.clipboard?.writeText(embedInput.value).catch(() => {});
+        showToast("Embed iframe code copied!");
+        tracking.trackEvent("embed_code_copied", { path: window.location.pathname });
+      });
+    }
+
+    const copyPageBtn = document.getElementById("btn-copy-page-url");
+    if (copyPageBtn) {
+      copyPageBtn.addEventListener("click", () => {
+        navigator.clipboard?.writeText(window.location.href).catch(() => {});
+        showToast("Page link copied!");
+        tracking.trackEvent("share_link_copied", { path: window.location.pathname });
+      });
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    initMobileNav();
+    initEmbedAndShare();
     initBaggageChecker();
     initSchengenCalculator();
     initPassportPhotoMaker();
   });
 })();
+
