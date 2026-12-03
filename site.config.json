@@ -1,0 +1,27 @@
+{
+  "siteName": "CabinFit",
+  "tagline": "Airline Carry-On Size Checker, Schengen 90/180 & Passport Photo Tools",
+  "origin": "https://conradhuang.github.io",
+  "basePath": "/cabinfit",
+  "contactEmail": "hello@cabinfit.example",
+  "lastVerifiedDate": "2026-12-01",
+  "tracking": {
+    "ga4MeasurementId": "",
+    "clarityProjectId": "",
+    "goatcounterSite": "",
+    "gscVerification": ""
+  },
+  "monetization": {
+    "adsensePublisherId": "",
+    "adsenseSlots": {
+      "topBanner": "",
+      "midContent": "",
+      "bottomBanner": ""
+    },
+    "amazonAffiliateTag": "",
+    "affiliateInsuranceUrl": "https://safetywing.com/nomad-insurance/",
+    "affiliateEsimUrl": "https://www.airalo.com/",
+    "affiliateLuggageUrl": "https://www.amazon.com/s?k=international+carry+on+luggage+21+inch",
+    "proCheckoutUrl": ""
+  }
+}

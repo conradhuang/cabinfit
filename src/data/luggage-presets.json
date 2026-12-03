@@ -1,0 +1,122 @@
+[
+  {
+    "id": "international-21",
+    "name": "Global Universal Carry-On (55 × 35 × 20 cm)",
+    "brand": "Universal Standard",
+    "cm": [55, 35, 20],
+    "kg": 2.6,
+    "category": "Carry-On",
+    "amazonQuery": "international carry on luggage 21 inch lightweight spinner",
+    "note": "Fits 95%+ of global airlines including Ryanair Priority & Korean Air."
+  },
+  {
+    "id": "us-standard-22",
+    "name": "Standard US Carry-On (22 × 14 × 9 in)",
+    "brand": "US Legacy Standard",
+    "cm": [55.9, 35.6, 22.9],
+    "kg": 3.2,
+    "category": "Carry-On",
+    "amazonQuery": "22x14x9 carry on luggage hardside spinner",
+    "note": "Matches Delta, United, American Airlines domestic limits."
+  },
+  {
+    "id": "away-carry-on",
+    "name": "Away The Carry-On",
+    "brand": "Away",
+    "cm": [55.1, 34.8, 22.9],
+    "kg": 3.4,
+    "category": "Carry-On",
+    "amazonQuery": "hardside polycarbonate carry on 21.7 inch",
+    "note": "21.7 × 13.7 × 9 in exterior with wheels."
+  },
+  {
+    "id": "away-bigger",
+    "name": "Away The Bigger Carry-On",
+    "brand": "Away",
+    "cm": [57.7, 37.3, 24.4],
+    "kg": 3.6,
+    "category": "Carry-On",
+    "amazonQuery": "compact international carry on luggage 55x35x20",
+    "note": "22.7 × 14.7 × 9.6 in — often exceeds strict European & Asian sizers."
+  },
+  {
+    "id": "samsonite-freeform",
+    "name": "Samsonite Freeform 21\" Spinner",
+    "brand": "Samsonite",
+    "cm": [58.4, 38.7, 25.4],
+    "kg": 2.95,
+    "category": "Carry-On",
+    "amazonQuery": "Samsonite Omni 2 20 inch carry on spinner",
+    "note": "23 × 15.25 × 10 in overall with wheels — watch strict 22 in US / 55 cm EU caps."
+  },
+  {
+    "id": "rimowa-original-cabin",
+    "name": "Rimowa Original Cabin",
+    "brand": "Rimowa",
+    "cm": [55, 40, 23],
+    "kg": 4.3,
+    "category": "Carry-On",
+    "amazonQuery": "aluminum carry on luggage 55x40x23",
+    "note": "55 × 40 × 23 cm (heavy 4.3 kg empty — watch 7–8 kg Asian/EU weight caps!)."
+  },
+  {
+    "id": "monos-carry-on",
+    "name": "Monos Carry-On",
+    "brand": "Monos",
+    "cm": [55.9, 38.1, 22.9],
+    "kg": 3.2,
+    "category": "Carry-On",
+    "amazonQuery": "polycarbonate carry on luggage 22x14x9",
+    "note": "22 × 15 × 9 in — slightly wider than 14 in US spec."
+  },
+  {
+    "id": "travelpro-maxlite-5",
+    "name": "Travelpro Maxlite 5 International",
+    "brand": "Travelpro",
+    "cm": [55.2, 39.4, 22.9],
+    "kg": 2.4,
+    "category": "Carry-On",
+    "amazonQuery": "Travelpro Maxlite 5 Carry-On Expandable Spinner",
+    "note": "Ultra-lightweight 2.4 kg softside — great for 7–8 kg weight limits."
+  },
+  {
+    "id": "osprey-farpoint-40",
+    "name": "Osprey Farpoint / Fairview 40L",
+    "brand": "Osprey",
+    "cm": [55, 35, 23],
+    "kg": 1.58,
+    "category": "Travel Backpack",
+    "amazonQuery": "Osprey Farpoint 40 travel backpack",
+    "note": "Beloved one-bag backpack; soft exterior compresses easily into 20 cm sizers."
+  },
+  {
+    "id": "patagonia-mlc-30",
+    "name": "Patagonia Black Hole Mini MLC 30L",
+    "brand": "Patagonia",
+    "cm": [50.8, 30.5, 17.8],
+    "kg": 1.29,
+    "category": "Personal / Carry-On",
+    "amazonQuery": "30L underseat travel backpack carry on",
+    "note": "Compact 20 × 12 × 7 in — passes Qatar 50 cm height and nearly all overhead bins."
+  },
+  {
+    "id": "ryanair-underseat",
+    "name": "Ryanair / Wizz Free Under-Seat Pack (40 × 25 × 20 cm)",
+    "brand": "Budget Under-Seat",
+    "cm": [40, 25, 20],
+    "kg": 0.75,
+    "category": "Personal Item",
+    "amazonQuery": "Ryanair underseat cabin bag 40x20x25 backpack",
+    "note": "Fits free personal item limits on Ryanair, easyJet, Wizz Air, Spirit & Frontier."
+  },
+  {
+    "id": "spirit-personal",
+    "name": "US Budget Personal Item (18 × 14 × 8 in)",
+    "brand": "US Under-Seat",
+    "cm": [45.7, 35.6, 20.3],
+    "kg": 0.9,
+    "category": "Personal Item",
+    "amazonQuery": "18x14x8 personal item travel backpack Spirit Frontier",
+    "note": "Max free personal item size for Spirit, Frontier, Delta, and American."
+  }
+]

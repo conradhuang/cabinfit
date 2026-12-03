@@ -1,0 +1,134 @@
+[
+  {
+    "id": "us-passport",
+    "country": "United States",
+    "label": "US Passport & Visa (2 × 2 in)",
+    "widthMm": 50.8,
+    "heightMm": 50.8,
+    "background": "Plain white or off-white",
+    "headRatioMin": 0.50,
+    "headRatioMax": 0.69,
+    "notes": "2 x 2 inches (51 x 51 mm). Head height between 1 and 1 3/8 inches. Fits 6 photos on one 4x6 in print sheet."
+  },
+  {
+    "id": "uk-passport",
+    "country": "United Kingdom",
+    "label": "UK Passport & Visa (35 × 45 mm)",
+    "widthMm": 35,
+    "heightMm": 45,
+    "background": "Plain cream or light grey",
+    "headRatioMin": 0.64,
+    "headRatioMax": 0.76,
+    "notes": "35 x 45 mm standard. Fits 8 photos on one 4x6 in print sheet."
+  },
+  {
+    "id": "schengen-visa",
+    "country": "Schengen / EU",
+    "label": "Schengen Visa & EU Passport (35 × 45 mm)",
+    "widthMm": 35,
+    "heightMm": 45,
+    "background": "Light grey or white",
+    "headRatioMin": 0.70,
+    "headRatioMax": 0.80,
+    "notes": "ICAO 35 x 45 mm biometric format accepted across all 29 Schengen countries. Fits 8 photos per 4x6 sheet."
+  },
+  {
+    "id": "canada-passport",
+    "country": "Canada",
+    "label": "Canada Passport (50 × 70 mm)",
+    "widthMm": 50,
+    "heightMm": 70,
+    "background": "Plain white",
+    "headRatioMin": 0.44,
+    "headRatioMax": 0.51,
+    "notes": "50 x 70 mm (2 x 2.75 in). Face height 31–36 mm. Fits 4 photos per 4x6 sheet."
+  },
+  {
+    "id": "japan-visa",
+    "country": "Japan",
+    "label": "Japan Visa (45 × 45 mm)",
+    "widthMm": 45,
+    "heightMm": 45,
+    "background": "Plain white",
+    "headRatioMin": 0.55,
+    "headRatioMax": 0.72,
+    "notes": "45 x 45 mm square (or 2x2 in accepted at US consulates). Fits 6 photos per 4x6 sheet."
+  },
+  {
+    "id": "japan-passport",
+    "country": "Japan",
+    "label": "Japan Passport / Residence Card (35 × 45 mm)",
+    "widthMm": 35,
+    "heightMm": 45,
+    "background": "Plain white or light neutral",
+    "headRatioMin": 0.70,
+    "headRatioMax": 0.78,
+    "notes": "35 x 45 mm standard for Japanese passports & Zairyu cards (30 x 40 mm also selectable)."
+  },
+  {
+    "id": "australia-passport",
+    "country": "Australia",
+    "label": "Australia Passport (35 × 45 mm)",
+    "widthMm": 35,
+    "heightMm": 45,
+    "background": "Plain white or light grey",
+    "headRatioMin": 0.71,
+    "headRatioMax": 0.80,
+    "notes": "35–40 mm wide by 45–50 mm high. Head 32–36 mm."
+  },
+  {
+    "id": "india-visa",
+    "country": "India",
+    "label": "India Passport / e-Visa (2 × 2 in)",
+    "widthMm": 50.8,
+    "heightMm": 50.8,
+    "background": "Plain white",
+    "headRatioMin": 0.50,
+    "headRatioMax": 0.69,
+    "notes": "51 x 51 mm (2 x 2 inches) square on plain white background."
+  },
+  {
+    "id": "china-visa",
+    "country": "China",
+    "label": "China Visa & Passport (33 × 48 mm)",
+    "widthMm": 33,
+    "heightMm": 48,
+    "background": "Plain white",
+    "headRatioMin": 0.58,
+    "headRatioMax": 0.69,
+    "notes": "33 x 48 mm official specification. Head width 15–22 mm, height 28–33 mm."
+  },
+  {
+    "id": "taiwan-passport",
+    "country": "Taiwan",
+    "label": "Taiwan Passport / 2-inch ID (35 × 45 mm)",
+    "widthMm": 35,
+    "heightMm": 45,
+    "background": "Plain white",
+    "headRatioMin": 0.71,
+    "headRatioMax": 0.80,
+    "notes": "35 x 45 mm (2-inch head shot). Head height 32–36 mm, ears visible, white background."
+  },
+  {
+    "id": "korea-passport",
+    "country": "South Korea",
+    "label": "South Korea Passport (35 × 45 mm)",
+    "widthMm": 35,
+    "heightMm": 45,
+    "background": "Plain white",
+    "headRatioMin": 0.71,
+    "headRatioMax": 0.80,
+    "notes": "35 x 45 mm, head length 32–36 mm, pure white background."
+  },
+  {
+    "id": "singapore-passport",
+    "country": "Singapore",
+    "label": "Singapore ICA Passport (35 × 45 mm)",
+    "widthMm": 35,
+    "heightMm": 45,
+    "background": "Plain white (matte)",
+    "headRatioMin": 0.56,
+    "headRatioMax": 0.78,
+    "notes": "35 x 45 mm matte finish on white background."
+  }
+]
